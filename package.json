@@ -1,0 +1,30 @@
+{
+  "name": "firebase",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode=development"
+  },
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "build": "webpack",
+  "dependencies": {
+    "body-parser": "^2.2.1",
+    "crypto": "^1.0.1",
+    "crypto-js": "^4.2.0",
+    "crypto.js": "^3.3.4",
+    "ethers": "^5.7.1",
+    "express": "^5.2.1",
+    "firebase": "^12.7.0",
+    "jsonwebtoken": "^9.0.3",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

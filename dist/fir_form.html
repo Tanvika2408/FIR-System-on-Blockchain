@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIR Registration Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --orange: #f97316;
+    --green: #16a34a;
+    --dark: #1f2937;
+    --light: #f9fafb;
+    --border: #e5e7eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--light);
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: linear-gradient(90deg, var(--orange), var(--green));
+    padding: 16px 30px;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+  }
+
+  /* FORM */
+  form {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 25px;
+    padding: 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    border-left: 6px solid var(--green);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  }
+
+  .section h3 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  /* INPUTS */
+  label {
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+    color: #374151;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 16px;
+    background: #ffffff;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 6px rgba(22,163,74,0.3);
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  /* DECLARATION */
+  .section label input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+  }
+
+  /* SUBMIT BUTTON */
+  button {
+    width: 100%;
+    padding: 15px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ea580c;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">FIR Registration Form</div>
+
+<div class="container">
+  <h2>Fill FIR Details Carefully</h2>
+
+  <form id="firForm">
+
+    <!-- BASIC INFO -->
+    <div class="section">
+      <h3>Basic Information</h3>
+
+      <label>Police Station Name</label>
+      <input type="text" id="policeStation">
+
+      <label>District / State</label>
+      <input type="text" id="district">
+
+      <label>Date & Time of Filing</label>
+      <input type="datetime-local" id="filingDate">
+    </div>
+
+    <!-- COMPLAINANT DETAILS -->
+    <div class="section">
+      <h3>Complainant Details</h3>
+
+      <label>Full Name</label>
+      <input type="text" id="cName">
+
+      <label>Father / Mother / Guardian Name</label>
+      <input type="text" id="guardian">
+
+      <label>Age</label>
+      <input type="number" id="cAge">
+
+      <label>Gender</label>
+      <select id="cGender">
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Contact Number</label>
+      <input type="text" id="cPhone">
+
+      <label>Email</label>
+      <input type="email" id="cEmail">
+
+      <label>Permanent Address</label>
+      <textarea rows="3" id="permAddress"></textarea>
+
+      <label>Present Address</label>
+      <textarea rows="3" id="presentAddress"></textarea>
+    </div>
+
+    <!-- INCIDENT DETAILS -->
+    <div class="section">
+      <h3>Incident Details</h3>
+
+      <label>Date & Time of Occurrence</label>
+      <input type="datetime-local" id="incidentTime">
+
+      <label>Place of Occurrence</label>
+      <input type="text" id="incidentPlace">
+
+      <label>Type of Crime</label>
+      <select id="crimeType">
+        <option>Theft</option>
+        <option>Robbery</option>
+        <option>Missing Person</option>
+        <option>Assault</option>
+        <option>Accident</option>
+        <option>Cyber Crime</option>
+        <option>Other</option>
+      </select>
+
+      <label>Description of Incident</label>
+      <textarea rows="5" id="incidentDescription"></textarea>
+    </div>
+
+    <!-- PERSONS INVOLVED -->
+    <div class="section">
+      <h3>Persons Involved</h3>
+
+      <label>Victim(s) Details</label>
+      <textarea rows="3" id="victims"></textarea>
+
+      <label>Suspect(s) (if known)</label>
+      <textarea rows="3" id="suspects"></textarea>
+
+      <label>Witness(es)</label>
+      <textarea rows="3" id="witnesses"></textarea>
+    </div>
+
+    <!-- PROPERTY -->
+    <div class="section">
+      <h3>Property / Evidence</h3>
+      <label>Property / Evidence Details</label>
+      <textarea rows="3" id="propertyDetails"></textarea>
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="section">
+      <h3>Declaration</h3>
+      <label>
+        <input type="checkbox" id="agree">
+        I hereby declare that the information provided above is true to the best of my knowledge.
+      </label>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit FIR</button>
+  </form>
+</div>
+
+<script type="module" src="fir.bundle.js"></script>
+<script type="module" src="immut.bundle.js"></script>
+
+</body>
+</html>

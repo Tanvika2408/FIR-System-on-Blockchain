@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Dashboard</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --orange: #f97316;
+    --green: #16a34a;
+    --dark: #1f2937;
+    --light: #f9fafb;
+    --border: #e5e7eb;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background: linear-gradient(90deg, var(--orange), var(--green));
+    padding: 16px 30px;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+  }
+
+  /* PROFILE CARD */
+  .profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    border-left: 6px solid var(--orange);
+  }
+
+  .profile-card h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .profile-details p {
+    margin: 6px 0;
+    font-size: 15px;
+    color: #374151;
+  }
+
+  /* ACTION CARDS */
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    border-top: 4px solid var(--green);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .card h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: var(--green);
+  }
+
+  .card p {
+    font-size: 14px;
+    color: #4b5563;
+  }
+
+  /* FIR STATUS */
+  .fir-status-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    border-left: 6px solid var(--green);
+  }
+
+  .fir-status-card h2 {
+    margin-top: 0;
+    font-size: 22px;
+  }
+
+  #firList p {
+    background: #f3f4f6;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 15px;
+  }
+
+  /* VERIFY FIR */
+  .verify-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    border-left: 6px solid var(--orange);
+  }
+
+  .verify-card h2 {
+    margin-top: 0;
+    font-size: 20px;
+  }
+
+  .verify-card input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .verify-card button {
+    margin-top: 12px;
+    padding: 10px;
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* LOGOUT */
+  .logout-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #dc2626;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .logout-btn:hover {
+    background: #b91c1c;
+  }
+  
+  /* SETTINGS BUTTON */
+#settingsBtn {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  background: white;
+  color: var(--dark);
+  border: none;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+#settingsBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+/* SETTINGS PANEL */
+#settingsPanel {
+  position: fixed;
+  top: 70px;
+  right: 24px;
+  width: 320px;
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  border-top: 5px solid var(--orange);
+  z-index: 999;
+  animation: slideIn 0.3s ease;
+}
+
+/* PANEL HEADING */
+#settingsPanel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* INPUTS */
+#settingsPanel input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* BUTTONS */
+#settingsPanel button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+/* SAVE / LINK BUTTON */
+#settingsPanel button:not(:last-child) {
+  background: var(--green);
+  color: white;
+}
+
+#settingsPanel button:not(:last-child):hover {
+  background: #15803d;
+}
+
+/* LOGOUT BUTTON */
+#settingsPanel button:last-child {
+  background: #dc2626;
+  color: white;
+}
+
+#settingsPanel button:last-child:hover {
+  background: #b91c1c;
+}
+
+/* WALLET TEXT */
+#settingsPanel p {
+  font-size: 14px;
+  margin: 8px 0;
+  color: #374151;
+}
+
+/* DIVIDER */
+#settingsPanel hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+/* ANIMATION */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  
+  
+
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">User Dashboard</div>
+  <button id="settingsBtn">⚙️ Settings</button>
+
+<div id="settingsPanel" style="display:none">
+  <h3>Account Settings</h3>
+
+  <!-- Display Name -->
+  <input id="displayNameInput" placeholder="Display Name">
+  <button onclick="updateDisplayName()">Save Name</button>
+
+  <hr>
+
+  <!-- Wallet Info -->
+  <p><strong>Wallet:</strong> <span id="walletAddress">Not connected</span></p>
+    <button id="connectWalletBtn" onclick="connectWallet()">Connect Wallet</button>
+  <hr>
+
+  <!-- Link Email -->
+  <div id="linkEmailSection" style="display:none">
+  <input id="linkEmail" placeholder="Email">
+  <input id="linkPassword" type="password" placeholder="Password">
+  <button onclick="linkEmail()">Add Email</button>
+</div>
+
+
+  <hr>
+
+  <button onclick="logoutUser()">Logout</button>
+</div>
+
+<div class="container">
+
+  <!-- PROFILE -->
+  <div class="profile-card">
+    <h2>Welcome, <span id="userName"></span> 👋</h2>
+    <div class="profile-details">
+      <p><strong>Email:</strong> <span id="userEmail"></span></p>
+      <p><strong>Role:</strong> <span id="userRole"></span></p>
+      <p><strong>Joined:</strong> <span id="createdAt"></span></p>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <div class="card" onclick="window.location.href='fir_form.html'">
+      <h3>File New FIR</h3>
+      <p>Register a new First Information Report.</p>
+    </div>
+
+    <div class="card" id="checkFirBtn">
+      <h3>Check FIR Status</h3>
+      <p>Track the progress of your FIR.</p>
+    </div>
+
+    <div class="card">
+      <h3>Help & Support</h3>
+      <p>Reach out for assistance.</p>
+    </div>
+  </div>
+
+  <!-- VERIFY FIR -->
+  <div class="verify-card">
+    <h2>Verify FIR Integrity</h2>
+    <input type="text" id="verifyFirId" placeholder="Enter FIR ID">
+    <button id="verifyFirBtn">Verify FIR</button>
+    <p id="verifyResult"></p>
+  </div>
+
+
+
+  
+
+  <!-- FIR STATUS -->
+  <div class="fir-status-card">
+    <h2>Your FIR Status</h2>
+    <div id="firList">
+      <p>Click “Check FIR Status” to view your FIRs.</p>
+    </div>
+  </div>
+
+  
+</div>
+
+<script type="module" src="user_dash.bundle.js"></script>
+
+</body>
+</html>
