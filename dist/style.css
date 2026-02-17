@@ -1,98 +1,146 @@
- :root {
-    --orange: #f97316;
-    --green: #16a34a;
-    --dark: #1f2937;
-    --light: #f9fafb;
-    --border: #e5e7eb;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-  * {
-    box-sizing: border-box;
-  }
+:root {
+  --primary-blue: #0f172a;    /* Midnight Blue */
+  --action-blue: #2563eb;     /* Professional Blue */
+  --emergency-red: #dc2626;   /* For high-alert UI */
+  --slate-text: #475569;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --border-color: #e2e8f0;
+}
 
-  body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(135deg, #fff7ed, #ecfdf5);
-    font-family: 'Poppins', sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+* {
+  box-sizing: border-box;
+}
 
-  /* MAIN CARD */
-  .container {
-    width: 100%;
-    max-width: 420px;
-    background: white;
-    padding: 35px;
-    border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  }
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg-gradient);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-blue);
+}
 
-  h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: var(--dark);
-    font-weight: 600;
-  }
+/* MAIN CARD */
+.container {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
 
-  /* INPUTS */
-  input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
-    margin-bottom: 15px;
-  }
+/* BRANDING & IMAGE */
+.brand-box {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-  input:focus {
-    outline: none;
-    border-color: var(--green);
-    box-shadow: 0 0 6px rgba(22,163,74,0.3);
-  }
+.brand-image {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: var(--primary-blue);
+}
 
-  /* BUTTON */
-  button {
-    width: 100%;
-    padding: 13px;
-    background: var(--orange);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-  }
+h2 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
 
-  button:hover {
-    background: #ea580c;
-  }
+.subtitle {
+  text-align: center;
+  color: var(--slate-text);
+  font-size: 0.875rem;
+  margin-bottom: 24px;
+}
 
-  /* LINKS */
-  .link {
-    margin-top: 18px;
-    text-align: center;
-    color: var(--green);
-    font-size: 14px;
-    cursor: pointer;
-    font-weight: 500;
-  }
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 15px;
+  margin-bottom: 16px;
+  background-color: #f1f5f9;
+  transition: all 0.2s ease;
+}
 
-  .link:hover {
-    text-decoration: underline;
-  }
+input:focus {
+  outline: none;
+  border-color: var(--action-blue);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
 
-  /* BRAND HEADER */
-  .brand {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 20px;
-    font-weight: 600;
-    background: linear-gradient(90deg, var(--orange), var(--green));
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+/* BUTTONS */
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s active, background 0.2s ease;
+}
+
+button:hover {
+  background: #1e293b;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* METAMASK BUTTON */
+#connectWalletBtn {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+#connectWalletBtn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+/* LINKS */
+.link {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--action-blue);
+  font-size: 0.875rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.link:hover {
+  color: #1d4ed8;
+}
+
+#walletStatus {
+  font-size: 12px;
+  color: var(--slate-text);
+  margin-top: 8px;
+  text-align: center;
+}

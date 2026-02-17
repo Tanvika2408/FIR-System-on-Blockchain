@@ -3,17 +3,13 @@ import {collection,addDoc,query,where,orderBy,limit,getDocs, getDoc,doc,serverTi
 import { db } from "./firebase.js";
 import CryptoJS from "crypto-js";
 
-/* =====================
-   HASH
-===================== */
+// HASH
 function sha256(message) {
   return CryptoJS.SHA256(message).toString(CryptoJS.enc.Hex);
 }
 export { sha256 };
 
-/* =====================
-   STABLE STRINGIFY
-===================== */
+//STABLE STRINGIFY
 function stableStringify(obj) {
   if (obj === null || typeof obj !== "object") {
     return JSON.stringify(obj);
@@ -30,9 +26,9 @@ function stableStringify(obj) {
 }
 export { stableStringify };
 
-/* =====================
-   GET LAST HASH (PER FIR)
-===================== */
+
+   //GET LAST HASH
+
 async function getLastHash(firId) {
   const q = query(
     collection(db, "immutableLogs"),
@@ -45,9 +41,8 @@ async function getLastHash(firId) {
   return snap.empty ? "GENESIS_HASH" : snap.docs[0].data().hash;
 }
 
-/* =====================
-   ADD IMMUTABLE BLOCK
-===================== */
+//ADD IMMUTABLE BLOCK
+
 export async function addImmutableRecord( firId, action, data ) {
   const prevHash = await getLastHash(firId);
   const timestamp = Date.now();
@@ -70,9 +65,9 @@ export async function addImmutableRecord( firId, action, data ) {
   console.log("✅ Immutable block added:", firId, action);
 }
 
-/* =====================
-   VERIFY FIR CHAIN
-===================== */
+
+   //VERIFY FIR CHAIN
+
 export async function verifyChain(firId)  
 {
   const q = query(

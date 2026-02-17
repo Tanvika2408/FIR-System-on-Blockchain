@@ -9,10 +9,15 @@
 <body>
 
 <div class="container">
-
+<div class="brand-box">
+<img src="lady_justice.avif" class="brand-image" alt="LawGuard Logo">
+ <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0">LawGuard</h1>
+<p style="font-size: 10px; font-weight: 700; color: #2563eb; letter-spacing: 1px; margin: 0;">SECURE PORTAL ACCESS</p>
+</div>
   <!-- LOGIN FORM -->
   <div id="loginForm">
-    <h2>Login</h2>
+    <h2>Welcome Back</h2>
+   <p class="subtitle">Enter your credentials to access the FIR system.</p> 
 
     
 
@@ -20,14 +25,15 @@
     <input type="email" id="loginEmail" placeholder="Email" required>
     <input type="password" id="loginPassword" placeholder="Password" required>
 
-    <button onclick="login()">Login</button>
+    <button onclick="login()">Log In</button>
 
-    <p class="link" onclick="showSignup()">Don't have an account? Signup</p>
+    <p class="link" onclick="showSignup()">Don't have an account? Request Account Access</p>
   </div>
 
   <!-- ✅ MetaMask -->
-    <div style="margin-top:20px; text-align:center">
-      <button id="connectWalletBtn" style="width:100%">
+    <div style="margin-top:15px; text-align:center">
+      <button id="connectWalletBtn">
+        <img src="Metamask_icon.svg" width="20" alt="MetaMask">
         Login with MetaMask
       </button>
       <p id="walletStatus"></p>
@@ -35,15 +41,15 @@
 
   <!-- SIGNUP FORM -->
   <div id="signupForm" style="display:none">
-    <h2>Signup</h2>
-
+    <h2>Account Request</h2>
+  <p class="subtitle">Submit details for departmental verification</p>
     
 
     <input type="text" id="signupName" placeholder="Name">
     <input type="email" id="signupEmail" placeholder="Email" required>
     <input type="password" id="signupPassword" placeholder="Password" required>
 
-    <button onclick="signup()">Signup</button>
+    <button onclick="signup()" style="background: #2563eb";>Signup</button>
 
     <p class="link" onclick="showLogin()">Already have an account? Login</p>
   </div>
