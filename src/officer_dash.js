@@ -19,7 +19,7 @@ requireAuth(async (authUser) => {
 
   if (!userDoc.exists()) {
     alert("User record not found");
-    window.location.href = "index.html";
+    window.location.href = "index1.html";
     return;
   }
 
@@ -27,7 +27,7 @@ requireAuth(async (authUser) => {
 
   if (userData.role !== "officer") {
     alert("Unauthorized access");
-    window.location.href = "index.html";
+    window.location.href = "index1.html";
     return;
   }
 

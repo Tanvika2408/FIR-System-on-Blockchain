@@ -191,7 +191,7 @@ function updateSettingsUI(user) {
 }
 
 onAuthStateChanged(auth, user => {
-  if (!user) return (window.location.href = "index.html");
+  if (!user) return (window.location.href = "index1.html");
   updateSettingsUI(user);
   loadSettings();
   updateWalletUI();

@@ -5,7 +5,7 @@ module.exports = {
   // The entry point file described above
   entry: {
 
-  auth: './src/index.js',
+  auth: './src/index1.js',
   fir: './src/fir.js',
   user_dash: './src/user_dash.js',
   admin_dash: './src/admin_dash.js',

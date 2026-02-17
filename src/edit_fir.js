@@ -176,6 +176,6 @@ onAuthStateChanged(auth, async (user) => {
   const snap = await getDoc(doc(db, "User", user.uid));
   if (!snap.exists() || snap.data().role !== "officer") {
     alert("Unauthorized access");
-    window.location.href = "index.html";
+    window.location.href = "index1.html";
   }
 });
