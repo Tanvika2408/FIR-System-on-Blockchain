@@ -7,7 +7,7 @@ import {
 } from "firebase/firestore";
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { verifyChain } from "./immut.js";
-import {escapeHtml} from './utils.js';
+import { escapeHtml } from "./utils.js";
 
 
 // INIT
@@ -23,16 +23,17 @@ document.addEventListener("DOMContentLoaded", () => {
   assignFirBtn?.addEventListener("click", assignFirToOfficer);
   promoteBtn?.addEventListener("click", promoteUser);
 
-  
   verifyChainBtn?.addEventListener("click", verifyAllFirChains);
 
   settingsBtn?.addEventListener("click", () => {
+    settingsPanel?.classList.toggle("hidden");
+  });
 
-  settingsPanel?.classList.toggle("hidden");
-});
-
-
-requireAuth(() => {
+  // Everything below is gated on the logged-in user actually being an
+  // admin — the FIR table, dropdowns, and promote/assign actions used to
+  // be reachable by ANY logged-in user just by opening this page. Now
+  // requireAuth checks the role first and redirects otherwise.
+  requireAuth(() => {
     loadAllFIRs();
     loadFirDropdown();
     loadOfficerDropdown();
@@ -40,15 +41,14 @@ requireAuth(() => {
   }, ["admin"]);
 });
 
+
+
 // ADMIN PROFILE
 
 const displayNameInput = document.getElementById("displayNameInput");
 const adminEmail = document.getElementById("adminEmail");
 const adminRole = document.getElementById("adminRole");
 const lastLogin = document.getElementById("lastLogin");
-
-// 🔧 FIX: HTML button has NO id, uses inline onclick
-// <button onclick="updateDisplayName()">Save Name</button>
 
 onAuthStateChanged(auth, async user => {
   if (!user) return;
@@ -68,7 +68,6 @@ onAuthStateChanged(auth, async user => {
   displayNameInput.value = data.displayName || "";
 });
 
-// 🔧 FIX: function name must match inline HTML onclick
 window.updateDisplayName = async function () {
   const user = auth.currentUser;
   if (!user) return;
@@ -76,32 +75,18 @@ window.updateDisplayName = async function () {
   const name = displayNameInput.value.trim();
   if (!name) return alert("Name required");
 
-  try{ 
+  try {
     await updateDoc(doc(db, "User", user.uid), {
-    displayName: name,
-    updatedAt: serverTimestamp()
-  });
-
-  await logAudit("ADMIN_PROFILE_UPDATED", { name });
-  alert("✅ Profile updated");
-} catch (err) {
-  console.error(err);
-  alert("❌ Failed to update profile");
-}
+      displayName: name,
+      updatedAt: serverTimestamp()
+    });
+    await logAudit("ADMIN_PROFILE_UPDATED", { name });
+    alert("✅ Profile updated");
+  } catch (err) {
+    console.error(err);
+    alert("❌ Failed to update profile");
+  }
 };
-
-
-
-// SETTINGS PANEL
-
-document.addEventListener("DOMContentLoaded", () => {
-  const settingsBtn = document.getElementById("settingsBtn");
-  const settingsPanel = document.getElementById("settingsPanel");
-
-  settingsBtn.addEventListener("click", () => {
-    settingsPanel.classList.toggle("hidden");
-  });
-});
 
 
 
@@ -113,14 +98,15 @@ async function logAudit(action, details = {}) {
 
   try {
     await addDoc(collection(db, "audit_logs"), {
-    actorId: user.uid,
-    actorEmail: user.email,
-    action,
-    details,
-    timestamp: serverTimestamp()
-  });
-} catch (err) {
-  console.error("Audit log failed:", err);
+      actorId: user.uid,
+      actorEmail: user.email,
+      action,
+      details,
+      timestamp: serverTimestamp()
+    });
+  } catch (err) {
+    console.error("Audit log failed:", err);
+  }
 }
 
 
@@ -132,63 +118,62 @@ async function loadAllFIRs() {
   table.innerHTML = "";
 
   try {
-  const snapshot = await getDocs(collection(db, "FIRs"));
+    const snapshot = await getDocs(collection(db, "FIRs"));
 
-  let total = 0, pending = 0, closed = 0;
+    let total = 0, pending = 0, closed = 0;
 
-  snapshot.forEach(docSnap => {
-    const fir = docSnap.data();
-    total++;
+    snapshot.forEach(docSnap => {
+      const fir = docSnap.data();
+      total++;
 
-    fir.status === "Closed" ? closed++ : pending++;
+      fir.status === "Closed" ? closed++ : pending++;
 
-    const row = document.createElement("tr");
-    const select = document.createElement("select");
+      const row = document.createElement("tr");
+      const select = document.createElement("select");
 
-    ["Filed", "Under Investigation", "Closed"].forEach(status => {
-      const opt = document.createElement("option");
-      opt.value = status;
-      opt.textContent = status;
-      if (fir.status === status) opt.selected = true;
-      select.appendChild(opt);
-    });
-
-    select.addEventListener("change", async () => {
-      try {
-        await updateDoc(doc(db, "FIRs", docSnap.id), {
-        status: select.value
+      ["Filed", "Under Investigation", "Closed"].forEach(status => {
+        const opt = document.createElement("option");
+        opt.value = status;
+        opt.textContent = status;
+        if (fir.status === status) opt.selected = true;
+        select.appendChild(opt);
       });
 
-      await logAudit("FIR_STATUS_CHANGED", {
-        firId: fir.firId,
-        status: select.value
+      select.addEventListener("change", async () => {
+        try {
+          await updateDoc(doc(db, "FIRs", docSnap.id), {
+            status: select.value
+          });
+          await logAudit("FIR_STATUS_CHANGED", {
+            firId: fir.firId,
+            status: select.value
+          });
+          loadAllFIRs();
+        } catch (err) {
+          console.error(err);
+          alert("❌ Failed to update status");
+        }
       });
 
-      loadAllFIRs();
-    } catch(err){
-      console.error(err);
-      alert("❌ Failed to update status");
-    }
+      // 4 cells to match the 4 header columns: FIR ID / Complainant / Status / Update Status
+      row.innerHTML = `
+        <td>${escapeHtml(fir.firId)}</td>
+        <td>${escapeHtml(fir.complainant?.name || "N/A")}</td>
+        <td>${escapeHtml(fir.status || "Filed")}</td>
+        <td></td>
+      `;
+
+      row.children[3].appendChild(select);
+      table.appendChild(row);
     });
 
-    row.innerHTML = `
-      <td>${escapeHtml(fir.firId)}</td>
-      <td>${escapeHtml(fir.complainant?.name || "N/A")}</td>
-      <td>${escapeHtml(fir.status || "Filed")}</td>
-      <td></td>
-    `;
-
-    row.children[3].appendChild(select);
-    table.appendChild(row);
-  });
-
-  document.getElementById("totalCases").textContent = total;
-  document.getElementById("pendingCases").textContent = pending;
-  document.getElementById("closedCases").textContent = closed;
-} catch (err) {
-  console.error(err);
-  table.innerHTML = `<tr><td colspan="4">Failed to load FIRs</td></tr>`;
-}
+    document.getElementById("totalCases").textContent = total;
+    document.getElementById("pendingCases").textContent = pending;
+    document.getElementById("closedCases").textContent = closed;
+  } catch (err) {
+    console.error(err);
+    table.innerHTML = `<tr><td colspan="4">Failed to load FIRs</td></tr>`;
+  }
 }
 
 
@@ -199,12 +184,11 @@ const assignFirSelect = document.getElementById("assignFirSelect");
 const assignOfficerSelect = document.getElementById("assignOfficerSelect");
 const promoteUserSelect = document.getElementById("promoteUserSelect");
 const promoteRoleSelect = document.getElementById("promoteRoleSelect");
- 
 
 async function loadFirDropdown() {
- if (!assignFirSelect) return;
+  if (!assignFirSelect) return;
   assignFirSelect.innerHTML = '<option value="">-- Select FIR --</option>';
- 
+
   const snap = await getDocs(collection(db, "FIRs"));
   snap.forEach(d => {
     const fir = d.data();
@@ -218,12 +202,12 @@ async function loadFirDropdown() {
 }
 
 async function loadOfficerDropdown() {
- if (!assignOfficerSelect) return;
+  if (!assignOfficerSelect) return;
   assignOfficerSelect.innerHTML = '<option value="">-- Select Officer --</option>';
- 
+
   const q = query(collection(db, "User"), where("role", "==", "officer"));
   const snap = await getDocs(q);
- 
+
   snap.forEach(d => {
     const u = d.data();
     const opt = document.createElement("option");
@@ -244,25 +228,25 @@ async function assignFirToOfficer() {
   }
 
   try {
-  const officer = await getDoc(doc(db, "User", officerId));
-  if (!officer.exists()) return;
+    const officer = await getDoc(doc(db, "User", officerId));
+    if (!officer.exists()) return;
 
-  await updateDoc(doc(db, "FIRs", firId), {
-    assignedOfficerId: officerId,
-    assignedOfficerName: officer.data().name,
-    assignedAt: serverTimestamp(),
-    status: "Under Investigation"
-  });
+    await updateDoc(doc(db, "FIRs", firId), {
+      assignedOfficerId: officerId,
+      assignedOfficerName: officer.data().name,
+      assignedAt: serverTimestamp(),
+      status: "Under Investigation"
+    });
 
-  await logAudit("FIR_ASSIGNED", { firId, officerId });
-  msg.textContent = "✅ FIR Assigned";
+    await logAudit("FIR_ASSIGNED", { firId, officerId });
+    msg.textContent = "✅ FIR Assigned";
 
-  loadFirDropdown();
-  loadAllFIRs();
-} catch (err) {
-  console.error(err);
-  msg.textContent = "❌ Failed to assign FIR";
-}
+    loadFirDropdown();
+    loadAllFIRs();
+  } catch (err) {
+    console.error(err);
+    msg.textContent = "❌ Failed to assign FIR";
+  }
 }
 
 
@@ -270,9 +254,9 @@ async function assignFirToOfficer() {
 // USER PROMOTION
 
 async function loadUsersForPromotion() {
- if (!promoteUserSelect) return;
+  if (!promoteUserSelect) return;
   promoteUserSelect.innerHTML = '<option value="">-- Select User --</option>';
- 
+
   const snap = await getDocs(collection(db, "User"));
   snap.forEach(d => {
     const u = d.data();
@@ -292,45 +276,46 @@ async function promoteUser() {
 
   if (!userId || !role) return;
 
- try {
-  await updateDoc(doc(db, "User", userId), {
-    role,
-    promotedAt: serverTimestamp()
-  });
+  try {
+    await updateDoc(doc(db, "User", userId), {
+      role,
+      promotedAt: serverTimestamp()
+    });
 
-  await logAudit("USER_PROMOTED", { userId, role });
-  msg.textContent = "✅ User promoted";
+    await logAudit("USER_PROMOTED", { userId, role });
+    msg.textContent = "✅ User promoted";
 
-  loadUsersForPromotion();
-} catch (err) {
-  console.error(err);
-  msg.textContent = "❌ Failed to promote user";
+    loadUsersForPromotion();
+  } catch (err) {
+    console.error(err);
+    msg.textContent = "❌ Failed to promote user";
+  }
 }
-}
 
 
 
-// FIR CHAIN VERIFICATION (all FIRs) 
+// FIR CHAIN VERIFICATION (all FIRs)
+
 async function verifyAllFirChains() {
   const result = document.getElementById("verifyResult");
   result.textContent = "Verifying...";
- 
+
   try {
     const snapshot = await getDocs(collection(db, "FIRs"));
     const failures = [];
     let count = 0;
- 
+
     for (const docSnap of snapshot.docs) {
       const fir = docSnap.data();
       if (!fir.firId) continue;
       count++;
- 
+
       const verdict = await verifyChain(fir.firId);
       if (!verdict.ok) {
         failures.push(`${fir.firId} (${verdict.status})`);
       }
     }
- 
+
     result.textContent = failures.length === 0
       ? `✅ All ${count} FIR chain(s) verified`
       : `❌ ${failures.length}/${count} FIR(s) failed verification: ${failures.join(", ")}`;
