@@ -26,8 +26,21 @@ function stableStringify(obj) {
 }
 export { stableStringify };
 
+export function extractFirContent(fir) {
+  return {
+    firId: fir?.firId ?? null,
+    userId: fir?.userId ?? null,
+    policeStation: fir?.policeStation ?? "",
+    district: fir?.district ?? "",
+    complainant: fir?.complainant ?? {},
+    incident: fir?.incident ?? {},
+    personsInvolved: fir?.personsInvolved ?? {},
+    propertyDetails: fir?.propertyDetails ?? ""
+  };
+}
 
-   //GET LAST HASH
+
+//GET LAST HASH
 
 async function getLastHash(firId) {
   const q = query(
@@ -43,10 +56,10 @@ async function getLastHash(firId) {
 
 //ADD IMMUTABLE BLOCK
 
-export async function addImmutableRecord( firId, action, data ) {
+export async function addImmutableRecord( firId, action, firContent) {
   const prevHash = await getLastHash(firId);
   const timestamp = Date.now();
-  const dataHash = sha256(stableStringify(data));
+  const dataHash = sha256(extractFirContent(firContent));
 
   const hash = sha256(
     stableStringify({ prevHash, timestamp, dataHash })
@@ -62,14 +75,17 @@ export async function addImmutableRecord( firId, action, data ) {
     createdAt: serverTimestamp()
   });
 
-  console.log("✅ Immutable block added:", firId, action);
+  return {prevHash,  hash, dataHash, timestamp}
 }
 
 
    //VERIFY FIR CHAIN
 
-export async function verifyChain(firId)  
-{
+export async function verifyChain(firId) {
+  if(!firId) {
+    throw new Error("verifyChain requires a firId");
+  }
+
   const q = query(
     collection(db, "immutableLogs"),
     where("firId", "==", firId),
@@ -86,12 +102,12 @@ export async function verifyChain(firId)
   const blocks = snap.docs.map(d => d.data());
   let prevHash = "GENESIS_HASH";
 
-  // 1️⃣ Verify blockchain
+  // 1️) Verify blockchain
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
 
     const expectedHash = sha256(
-      prevHash + b.timestamp + b.dataHash
+      stableStringify({ prevHash, timestamp: b.timestamp, dataHash: b.dataHash })
     );
 
     if (expectedHash !== b.hash) {
@@ -101,26 +117,17 @@ export async function verifyChain(firId)
     prevHash = b.hash;
   }
 
-  // 2️⃣ Verify FIR content
+  // 2️) Verify FIR content
   const firSnap = await getDoc(doc(db, "FIRs", firId));
   if (!firSnap.exists()) {
     return { ok: false, status: "FIR_MISSING" };
   }
 
   const fir = firSnap.data();
-
-  delete fir.status;
-  delete fir.officerRemarks;
-  delete fir.lastUpdated;
-  delete fir.lastEditedAt;
-
   const lastBlock = blocks[blocks.length - 1];
 
   const recalculatedDataHash = sha256(
-    stableStringify({
-      action: lastBlock.action,
-      data: fir
-    })
+    stableStringify(extractFirContent(fir))
   );
 
   if (recalculatedDataHash !== lastBlock.dataHash) {

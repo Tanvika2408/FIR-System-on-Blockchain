@@ -1,403 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Admin Dashboard</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <style>
-:root {
-  --orange: #f97316;
-  --green: #16a34a;
-  --dark: #1f2937;
-  --light: #f9fafb;
-  --border: #e5e7eb;
-}
-
-body {
-  margin: 0;
-  font-family: 'Poppins', Arial, sans-serif;
-  background: var(--light);
-  color: var(--dark);
-}
-
-/* NAVBAR */
-.navbar {
-  background: linear-gradient(90deg, var(--orange), var(--green));
-  color: white;
-  padding: 16px 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-/* BUTTONS */
-button {
-  background: var(--orange);
-  color: white;
-  border: none;
-  padding: 9px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: 0.25s;
-}
-
-button:hover {
-  background: #ea580c;
-}
-
-/* CONTAINER */
-.container {
-  padding: 30px;
-}
-
-/* STATS GRID */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 22px;
-  margin-bottom: 30px;
-}
-
-/* STAT BOX */
-.stat-box {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-  border-top: 5px solid var(--green);
-}
-
-.stat-box h3 {
-  margin-bottom: 8px;
-  font-size: 16px;
-  color: #374151;
-}
-
-.stat-box p {
-  font-size: 30px;
-  font-weight: 600;
-  color: var(--green);
-}
-
-/* CARD */
-.card {
-  background: white;
-  padding: 22px;
-  margin-top: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-  border-left: 6px solid var(--orange);
-}
-
-/* TABLE */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-}
-
-th, td {
-  padding: 14px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-th {
-  background: #fff7ed;
-  font-weight: 600;
-  color: #7c2d12;
-}
-
-/* SELECT */
-select {
-  padding: 7px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  font-size: 14px;
-}
-
-select:focus {
-  outline: none;
-  border-color: var(--green);
-  box-shadow: 0 0 5px rgba(22,163,74,0.3);
-}
-
-/* INPUT */
-input {
-  padding: 9px 12px;
-  width: 260px;
-  margin-right: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
-input:focus {
-  outline: none;
-  border-color: var(--orange);
-  box-shadow: 0 0 5px rgba(249,115,22,0.3);
-}
-/* SETTINGS PANEL */
-  
-  #settingsBtn {
-  position: fixed;
-  top: 18px;
-  right: 24px;
-  background: white;
-  color: var(--dark);
-  border: none;
-  padding: 10px 16px;
-  border-radius: 30px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: all 0.25s ease;
-  z-index: 1000;
-}
-
-#settingsBtn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-}
-/* SETTINGS PANEL */
-#settingsPanel {
-  position: fixed;
-  top: 70px;
-  right: 24px;
-  width: 320px;
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  border-top: 5px solid var(--orange);
-  z-index: 999;
-  animation: slideIn 0.3s ease;
-}
-
-/* PANEL HEADING */
-#settingsPanel h3 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--dark);
-}
-
-/* INPUTS */
-#settingsPanel input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  font-size: 14px;
-}
-
-.hidden{ display: none}
-/* BUTTONS */
-#settingsPanel button {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s;
-}
-
-/* SAVE / LINK BUTTON */
-#settingsPanel button:not(:last-child) {
-  background: var(--green);
-  color: white;
-}
-
-#settingsPanel button:not(:last-child):hover {
-  background: #15803d;
-}
-
-/* LOGOUT BUTTON */
-#settingsPanel button:last-child {
-  background: #2da433;
-  color: white;
-}
-
-#settingsPanel button:last-child:hover {
-  background: #b91c1c;
-}
-
-/* WALLET TEXT */
-#settingsPanel p {
-  font-size: 14px;
-  margin: 8px 0;
-  color: #374151;
-}
-
-/* DIVIDER */
-#settingsPanel hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 12px 0;
-}
-
-/* ANIMATION */
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Console | LawGuard</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="admin_dash.css">
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <div class="navbar">
+<div class="topbar">
+  <a href="admin_dash.html" class="brand">
+    <span class="brand-mark">⚖</span>
+    <span class="brand-text">LAW<span class="accent">GUARD</span></span>
+  </a>
+  <span class="topbar-title">Admin Console</span>
+  <div class="topbar-right">
+    <button id="settingsBtn" class="settings-trigger">⚙ Settings</button>
+  </div>
+</div>
 
-  <h2>Admin Dashboard</h2>
-  <!-- ⚙️ ADMIN SETTINGS PANEL -->
-<button id="settingsBtn">⚙️ Settings</button>
+<div id="settingsPanel" class="settings-panel hidden">
+  <h3>Admin settings</h3>
 
-<div id="settingsPanel" class="hidden">
-  <h3>Admin Settings</h3>
-
-  <!-- Display Name -->
-  <label>Display Name</label>
+  <label for="displayNameInput">Display name</label>
   <input id="displayNameInput" placeholder="Admin name">
-  <button onclick="updateDisplayName()">Save Name</button>
+  <button class="btn-primary btn-block" onclick="updateDisplayName()">Save Name</button>
 
   <hr>
 
-  <!-- Read-only info -->
   <p><strong>Email:</strong> <span id="adminEmail">—</span></p>
   <p><strong>Role:</strong> <span id="adminRole">Admin</span></p>
-  <p><strong>Last Login:</strong> <span id="lastLogin">—</span></p>
+  <p><strong>Last login:</strong> <span id="lastLogin">—</span></p>
 
   <hr>
 
-  <!-- Logout -->
-  <button id="logoutBtn">Logout</button>
+  <button id="logoutBtn" class="btn-danger btn-block">Logout</button>
 </div>
 
- 
+<div class="page">
 
+  <span class="eyebrow">Registry overview</span>
+  <h1 style="font-size:28px;">Admin console</h1>
 
-    
+  <div class="grid grid-3" style="margin-top:20px;">
+    <div class="stat-box">
+      <span class="stat-label">Total FIRs</span>
+      <span class="stat-value" id="totalCases">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Pending</span>
+      <span class="stat-value" style="color:var(--status-pending)" id="pendingCases">0</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-label">Closed</span>
+      <span class="stat-value" style="color:var(--status-verified)" id="closedCases">0</span>
+    </div>
   </div>
 
-  <div class="container">
+  <div class="card">
+    <div class="card-tab">Register</div>
+    <h3>All FIR records</h3>
+    <p class="card-sub">Change a case's status directly from the register.</p>
 
-    <!-- STATS -->
-    <div class="stats">
-      <div class="stat-box">
-        <h3>Total FIRs</h3>
-        <p id="totalCases">0</p>
-      </div>
-
-      <div class="stat-box">
-        <h3>Pending</h3>
-        <p id="pendingCases">0</p>
-      </div>
-
-      <div class="stat-box">
-        <h3>Closed</h3>
-        <p id="closedCases">0</p>
-      </div>
-    </div>
-
-    <!-- FIR TABLE -->
-    <div class="card">
-      <h3>All FIR Records</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>FIR ID</th>
-            <th>Complainant</th>
-            <th>Status</th>
-            <th>Update Status</th>
-          </tr>
-        </thead>
-        <tbody id="firTable">
-          <!-- JS injects FIRs -->
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ASSIGN FIR TO OFFICER -->
-<h3 style="margin-top: 40px;">Assign FIR to Officer</h3>
-
-<div style="
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  max-width: 500px;
-">
-
-  <label><strong>Select FIR</strong></label>
-  <select id="assignFirSelect" style="width:100%; margin:8px 0 15px;">
-    <option value="">-- Select FIR --</option>
-  </select>
-
-  <label><strong>Select Officer</strong></label>
-  <select id="assignOfficerSelect" style="width:100%; margin:8px 0 15px;">
-    <option value="">-- Select Officer --</option>
-  </select>
-
-  <button id="assignFirBtn" style="background:#16a34a; width:100%;">
-    Assign FIR
-  </button>
-
-  <p id="assignMsg" style="margin-top:10px; color:#374151;"></p>
-
-</div>
-
-
-    <!-- 🔐 FIR VERIFICATION -->
-    <div class="card">
-      <h3>FIR Integrity Verification</h3>
-      <p>Verify whether FIR data has been tampered with.</p>
-      <button id="verifyChainBtn">Verify FIR Chain</button>
-      <p id="verifyResult"></p>
-    </div>
-
-    <!-- 👤 USER / OFFICER MANAGEMENT -->
-    <div class="card" style="margin-top: 30px;">
-  <h3>Promote User</h3>
-
-  <select id="promoteUserSelect"></select>
-
-  <select id="promoteRoleSelect">
-    <option value="">-- Select Role --</option>
-    <option value="officer">Officer</option>
-    <option value="admin">Admin</option>
-  </select>
-
-  <button id="promoteBtn">Promote</button>
-
-  <p id="promotionMsg"></p>
-</div>
-
-
+    <table>
+      <thead>
+        <tr>
+          <th>FIR ID</th>
+          <th>Complainant</th>
+          <th>Status</th>
+          <th>Update status</th>
+        </tr>
+      </thead>
+      <tbody id="firTable"></tbody>
+    </table>
   </div>
-  
 
+  <div class="card">
+    <div class="card-tab">Custody</div>
+    <h3>Assign FIR to officer</h3>
+    <p class="card-sub">Unassigned cases only appear below.</p>
 
+    <div class="assign-grid">
+      <div>
+        <label for="assignFirSelect">FIR</label>
+        <select id="assignFirSelect">
+          <option value="">-- Select FIR --</option>
+        </select>
+      </div>
+      <div>
+        <label for="assignOfficerSelect">Officer</label>
+        <select id="assignOfficerSelect">
+          <option value="">-- Select Officer --</option>
+        </select>
+      </div>
+    </div>
 
+    <button id="assignFirBtn" class="btn-primary">Assign FIR</button>
+    <p id="assignMsg" class="result-text"></p>
+  </div>
 
+  <div class="card">
+    <div class="card-tab">Integrity</div>
+    <h3>FIR chain verification</h3>
+    <p class="card-sub">Recomputes every case's hash chain and flags anything that no longer matches.</p>
+    <button id="verifyChainBtn" class="btn-ghost">Verify all FIR chains</button>
+    <p id="verifyResult" class="result-text"></p>
+  </div>
 
-  <script type="module" src="admin_dash.bundle.js"></script>
+  <div class="card">
+    <div class="card-tab">Roles</div>
+    <h3>Promote user</h3>
+    <p class="card-sub">Grants officer or admin access to an existing account.</p>
+
+    <div class="promote-row">
+      <select id="promoteUserSelect"></select>
+      <select id="promoteRoleSelect">
+        <option value="">-- Select role --</option>
+        <option value="officer">Officer</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button id="promoteBtn" class="btn-primary">Promote</button>
+    </div>
+    <p id="promotionMsg" class="result-text"></p>
+  </div>
+
+</div>
+
+<script type="module" src="admin_dash.bundle.js"></script>
 </body>
 </html>

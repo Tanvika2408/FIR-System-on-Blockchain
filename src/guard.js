@@ -1,30 +1,54 @@
-import {auth} from "./firebase.js";
+import {auth, db} from "./firebase.js";
 import { onAuthStateChanged } from "firebase/auth";
+import {doc, getDoc} from "firebase/firestore";
+
 export let currentUser = null;
 
-//initialized used so that it doesn't loop infinitely
-let initialised = false;
+
 //callback- a function argument to another function
 //dashboards will import it.
 export function requireAuth(callback){
+    //initialized used so that it doesn't loop infinitely
+    let initialised = false;
    //onAuthStateChanged-async func will run once page load even if user is logged in.
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
         //if user has not logged in
         if(!user){
-            
-            if(!initialised)
-            {    initialised = true;
-                //alert only once due to initialize
-                alert("Please Login First");
-                window.location.href = "index.html";
+            currentUser = null;
 
-            } return;
+            if(!initialised) alert("Please Login First");
+                initialised = true;
+                //alert only once due to initialize
+                window.location.href = "index.html";
+                return;
         }
         //if user has logged in
         currentUser = user;
-        if(!initialised){
-            initialised = true; 
-            //will call other functions like page load etc. since user is now authenticated.
-            callback(user);}
+        if(allowedRoles) {
+            let snap;
+            try {
+                snap = await getDoc(doc(db, "User", user.uid));
+            } catch(err) {
+                console.error(err);
+                alert("Unable to verify your account, Please log in again.");
+                window.location.href = "index1.html";
+                return;
+            }
+
+            const userData = snap.exists() ? snap.data() : null;
+
+            if(!userData || !allowedRoles.includes(userData.role)) {
+                alert("Unauthorized access");
+                window.location.href = "index1.html";
+                return;
+            }
+            if(initialised) return;
+            initialised = true;
+            callback(user, userData);
+        } else {
+            if (initialised) return;
+            initialised = true;
+            callback(user);
+        }
         });
     }

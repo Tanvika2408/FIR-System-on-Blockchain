@@ -7,40 +7,38 @@ import {
 } from "firebase/firestore";
 import { signOut, onAuthStateChanged } from "firebase/auth";
 import { verifyChain } from "./immut.js";
+import {escapeHtml} from './utils.js';
 
 
 // INIT
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // 🔧 FIX: missing DOM references
   const assignFirBtn = document.getElementById("assignFirBtn");
   const promoteBtn = document.getElementById("promoteBtn");
   const verifyChainBtn = document.getElementById("verifyChainBtn");
+  const settingsBtn = document.getElementById("settingsBtn");
+  const settingsPanel = document.getElementById("settingsPanel");
 
-  assignFirBtn.addEventListener("click", assignFirToOfficer);
-  promoteBtn.addEventListener("click", promoteUser);
+  assignFirBtn?.addEventListener("click", assignFirToOfficer);
+  promoteBtn?.addEventListener("click", promoteUser);
 
-  // 🔧 FIX: typo addEventlistener → addEventListener
-  verifyChainBtn.addEventListener("click", async () => {
-    const result = document.getElementById("verifyResult");
-    result.textContent = "Verifying...";
+  
+  verifyChainBtn?.addEventListener("click", verifyAllFirChains);
 
-    const isValid = await verifyChain();
-    result.textContent = isValid
-      ? "✅ FIR chain is valid"
-      : "❌ FIR chain has been tampered";
-  });
+  settingsBtn?.addEventListener("click", () => {
 
-  requireAuth(() => {
+  settingsPanel?.classList.toggle("hidden");
+});
+
+
+requireAuth(() => {
     loadAllFIRs();
     loadFirDropdown();
     loadOfficerDropdown();
     loadUsersForPromotion();
-  });
+  }, ["admin"]);
 });
-
-
 
 // ADMIN PROFILE
 
@@ -78,13 +76,18 @@ window.updateDisplayName = async function () {
   const name = displayNameInput.value.trim();
   if (!name) return alert("Name required");
 
-  await updateDoc(doc(db, "User", user.uid), {
+  try{ 
+    await updateDoc(doc(db, "User", user.uid), {
     displayName: name,
     updatedAt: serverTimestamp()
   });
 
   await logAudit("ADMIN_PROFILE_UPDATED", { name });
   alert("✅ Profile updated");
+} catch (err) {
+  console.error(err);
+  alert("❌ Failed to update profile");
+}
 };
 
 
@@ -108,13 +111,16 @@ async function logAudit(action, details = {}) {
   const user = auth.currentUser;
   if (!user) return;
 
-  await addDoc(collection(db, "audit_logs"), {
+  try {
+    await addDoc(collection(db, "audit_logs"), {
     actorId: user.uid,
     actorEmail: user.email,
     action,
     details,
     timestamp: serverTimestamp()
   });
+} catch (err) {
+  console.error("Audit log failed:", err);
 }
 
 
@@ -125,6 +131,7 @@ async function loadAllFIRs() {
   const table = document.getElementById("firTable");
   table.innerHTML = "";
 
+  try {
   const snapshot = await getDocs(collection(db, "FIRs"));
 
   let total = 0, pending = 0, closed = 0;
@@ -147,7 +154,8 @@ async function loadAllFIRs() {
     });
 
     select.addEventListener("change", async () => {
-      await updateDoc(doc(db, "FIRs", docSnap.id), {
+      try {
+        await updateDoc(doc(db, "FIRs", docSnap.id), {
         status: select.value
       });
 
@@ -157,50 +165,71 @@ async function loadAllFIRs() {
       });
 
       loadAllFIRs();
+    } catch(err){
+      console.error(err);
+      alert("❌ Failed to update status");
+    }
     });
 
     row.innerHTML = `
-      <td>${fir.firId}</td>
-      <td>${fir.complainant?.name || "N/A"}</td>
+      <td>${escapeHtml(fir.firId)}</td>
+      <td>${escapeHtml(fir.complainant?.name || "N/A")}</td>
+      <td>${escapeHtml(fir.status || "Filed")}</td>
       <td></td>
     `;
 
-    row.children[2].appendChild(select);
+    row.children[3].appendChild(select);
     table.appendChild(row);
   });
 
   document.getElementById("totalCases").textContent = total;
   document.getElementById("pendingCases").textContent = pending;
   document.getElementById("closedCases").textContent = closed;
+} catch (err) {
+  console.error(err);
+  table.innerHTML = `<tr><td colspan="4">Failed to load FIRs</td></tr>`;
+}
 }
 
 
 
 // FIR ASSIGNMENT
 
-async function loadFirDropdown() {
-  const select = document.getElementById("assignFirSelect");
-  select.innerHTML = '<option value="">-- Select FIR --</option>';
+const assignFirSelect = document.getElementById("assignFirSelect");
+const assignOfficerSelect = document.getElementById("assignOfficerSelect");
+const promoteUserSelect = document.getElementById("promoteUserSelect");
+const promoteRoleSelect = document.getElementById("promoteRoleSelect");
+ 
 
+async function loadFirDropdown() {
+ if (!assignFirSelect) return;
+  assignFirSelect.innerHTML = '<option value="">-- Select FIR --</option>';
+ 
   const snap = await getDocs(collection(db, "FIRs"));
   snap.forEach(d => {
     const fir = d.data();
     if (!fir.assignedOfficerId) {
-      select.innerHTML += `<option value="${d.id}">${fir.firId}</option>`;
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = fir.firId;
+      assignFirSelect.appendChild(opt);
     }
   });
 }
 
 async function loadOfficerDropdown() {
-  const select = document.getElementById("assignOfficerSelect");
-  select.innerHTML = '<option value="">-- Select Officer --</option>';
-
+ if (!assignOfficerSelect) return;
+  assignOfficerSelect.innerHTML = '<option value="">-- Select Officer --</option>';
+ 
   const q = query(collection(db, "User"), where("role", "==", "officer"));
   const snap = await getDocs(q);
-
+ 
   snap.forEach(d => {
     const u = d.data();
-    select.innerHTML += `<option value="${d.id}">${u.name}</option>`;
+    const opt = document.createElement("option");
+    opt.value = d.id;
+    opt.textContent = u.name;
+    assignOfficerSelect.appendChild(opt);
   });
 }
 
@@ -214,6 +243,7 @@ async function assignFirToOfficer() {
     return;
   }
 
+  try {
   const officer = await getDoc(doc(db, "User", officerId));
   if (!officer.exists()) return;
 
@@ -229,6 +259,10 @@ async function assignFirToOfficer() {
 
   loadFirDropdown();
   loadAllFIRs();
+} catch (err) {
+  console.error(err);
+  msg.textContent = "❌ Failed to assign FIR";
+}
 }
 
 
@@ -236,14 +270,17 @@ async function assignFirToOfficer() {
 // USER PROMOTION
 
 async function loadUsersForPromotion() {
-  const select = document.getElementById("promoteUserSelect");
-  select.innerHTML = '<option value="">-- Select User --</option>';
-
+ if (!promoteUserSelect) return;
+  promoteUserSelect.innerHTML = '<option value="">-- Select User --</option>';
+ 
   const snap = await getDocs(collection(db, "User"));
   snap.forEach(d => {
     const u = d.data();
     if (u.role !== "admin") {
-      select.innerHTML += `<option value="${d.id}">${u.name} (${u.role})</option>`;
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = `${u.name} (${u.role})`;
+      promoteUserSelect.appendChild(opt);
     }
   });
 }
@@ -255,6 +292,7 @@ async function promoteUser() {
 
   if (!userId || !role) return;
 
+ try {
   await updateDoc(doc(db, "User", userId), {
     role,
     promotedAt: serverTimestamp()
@@ -264,8 +302,43 @@ async function promoteUser() {
   msg.textContent = "✅ User promoted";
 
   loadUsersForPromotion();
+} catch (err) {
+  console.error(err);
+  msg.textContent = "❌ Failed to promote user";
+}
 }
 
+
+
+// FIR CHAIN VERIFICATION (all FIRs) 
+async function verifyAllFirChains() {
+  const result = document.getElementById("verifyResult");
+  result.textContent = "Verifying...";
+ 
+  try {
+    const snapshot = await getDocs(collection(db, "FIRs"));
+    const failures = [];
+    let count = 0;
+ 
+    for (const docSnap of snapshot.docs) {
+      const fir = docSnap.data();
+      if (!fir.firId) continue;
+      count++;
+ 
+      const verdict = await verifyChain(fir.firId);
+      if (!verdict.ok) {
+        failures.push(`${fir.firId} (${verdict.status})`);
+      }
+    }
+ 
+    result.textContent = failures.length === 0
+      ? `✅ All ${count} FIR chain(s) verified`
+      : `❌ ${failures.length}/${count} FIR(s) failed verification: ${failures.join(", ")}`;
+  } catch (err) {
+    console.error(err);
+    result.textContent = "❌ Verification error";
+  }
+}
 
 
 // LOGOUT

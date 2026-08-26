@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a Case | LawGuard</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="verify.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">⚖</span>
+    <span class="brand-text">LAW<span class="accent">GUARD</span></span>
+  </a>
+  <span class="topbar-title">Case Verification</span>
+  <div class="topbar-right">
+    <button class="btn-secondary" onclick="window.location.href='index1.html'">Login</button>
+  </div>
+</div>
+
+<div class="verify-hero">
+  <span class="eyebrow">Public case lookup</span>
+  <h1 style="font-size:32px;">Verify a case, no login required</h1>
+  <p style="color:var(--muted); max-width:52ch; margin:10px auto 0;">
+    Enter an FIR ID to check its current status and confirm the record on file
+    hasn't been altered since it was filed.
+  </p>
+
+  <form id="verifyForm" class="check-form">
+    <input type="text" id="firIdInput" placeholder="FIR-20260827-041902" required>
+    <button type="submit" id="checkBtn" class="btn-primary">Check case</button>
+  </form>
+</div>
+
+<div id="resultBox"></div>
+
+<script type="module" src="verify.bundle.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import {auth, db} from "./firebase.js";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously, signInWithCustomToken} from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously} from "firebase/auth";
 import { doc, setDoc, getDoc, serverTimestamp} from "firebase/firestore";
 import {authenticateWithMetaMask}  from "./metamaskAuth.js"
 
@@ -7,24 +7,25 @@ import {authenticateWithMetaMask}  from "./metamaskAuth.js"
 //metamask wallet login
 document.getElementById("connectWalletBtn").addEventListener("click", async () => {
   const status = document.getElementById("walletStatus");
+  status.textContent = "Connecting wallet...";
+  
+  const result = await authenticateWithMetaMask();
+  if (!result) return;
+  
+  const { walletAddress } = result;
 
   try {
-    status.textContent = "Connecting wallet...";
-   //connects to metamask
-  const result = await authenticateWithMetaMask();
-  //if no result comes
-if (!result) throw new Error("MetaMask auth failed");
-//metamask returns an address
-const { walletAddress } = result;
-    //signInAnonymously creates a temporary anonymous account unless it is later linked to email etc.
+    
+     //signInAnonymously creates a temporary anonymous account unless it is later linked to email etc.
     //it returns an object of userCredential.
     const cred = await signInAnonymously(auth);
     //userCredential.user is user object
     const uid = cred.user.uid;
     //stores it in firestore database
-    await setDoc(doc(db, "User", uid),//creates doc if it doesnt exist updates if it already does.
+    await setDoc(
+      doc(db, "User", uid),//creates doc if it doesnt exist updates if it already does.
       {
-        wallet: walletAddress.toLowerCase(),
+        wallet: walletAddress,
         role: "user",
         authType: "metamask",
         createdAt: serverTimestamp()
@@ -39,14 +40,7 @@ const { walletAddress } = result;
   }  catch (err) {
   //if metamask login fails   
     console.error(err);
-
-    if (err.code=== 4001) {
-      status.textContent = "❌ MetaMask not available";
-    } else if (err.code === 4001) {
-      status.textContent = "❌ Wallet request rejected";
-    } else {
-      status.textContent = "❌ Wallet login failed";
-    }
+    status.textContent = "❌ Wallet login failed. Please try again."
   }
 });
 
@@ -76,6 +70,10 @@ window.signup = async function () {
   const email = document.getElementById("signupEmail").value.trim();
   const password = document.getElementById("signupPassword").value;
 
+  if(!name || !email || !password) {
+    alert("Please fill in all fields");
+    return;
+  }
   try {
     const cred = await createUserWithEmailAndPassword(auth, email, password);//returns userCredential object
     const user = cred.user;//retirns user object
@@ -121,7 +119,6 @@ window.login = async function () {
       window.location.href = "user_dash.html";
     }
   } catch (err) {
-    //if login fails
     alert("Login failed: " + err.message);
   }
 };

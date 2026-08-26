@@ -41,7 +41,13 @@ Wallet: ${walletAddress}
 Timestamp: ${Date.now()}`;
 
     const signature = await signer.signMessage(message);
+    const recovered = ethers.utils.verifyMessage(message, signature);
+    if(recovered.toLowerCase() !== walletAddress.toLowerCase()) {
+      showStatus("❌ Signature verification failed", true);
+      return null;
+    }
 
+    
     showStatus("✅ Wallet authenticated");
 
     return {

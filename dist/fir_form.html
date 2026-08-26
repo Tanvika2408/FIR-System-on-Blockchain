@@ -3,198 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FIR Registration Form</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --orange: #f97316;
-    --green: #16a34a;
-    --dark: #1f2937;
-    --light: #f9fafb;
-    --border: #e5e7eb;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--light);
-    font-family: 'Poppins', sans-serif;
-    color: var(--dark);
-  }
-
-  /* NAVBAR */
-  .navbar {
-    background: linear-gradient(90deg, var(--orange), var(--green));
-    padding: 16px 30px;
-    color: white;
-    font-size: 22px;
-    font-weight: 600;
-  }
-
-  /* CONTAINER */
-  .container {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 20px;
-  }
-
-  h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    font-weight: 600;
-  }
-
-  /* FORM */
-  form {
-    background: white;
-    padding: 30px;
-    border-radius: 14px;
-    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
-  }
-
-  /* SECTIONS */
-  .section {
-    margin-bottom: 25px;
-    padding: 22px;
-    border-radius: 12px;
-    background: #ffffff;
-    border-left: 6px solid var(--green);
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-  }
-
-  .section h3 {
-    margin: 0 0 15px;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--green);
-  }
-
-  /* INPUTS */
-  label {
-    font-weight: 500;
-    display: block;
-    margin-bottom: 6px;
-    color: #374151;
-  }
-
-  input, textarea, select {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
-    margin-bottom: 16px;
-    background: #ffffff;
-  }
-
-  input:focus, textarea:focus, select:focus {
-    outline: none;
-    border-color: var(--green);
-    box-shadow: 0 0 6px rgba(22,163,74,0.3);
-  }
-
-  textarea {
-    resize: none;
-  }
-
-  /* DECLARATION */
-  .section label input[type="checkbox"] {
-    width: auto;
-    margin-right: 8px;
-  }
-
-  /* SUBMIT BUTTON */
-  button {
-    width: 100%;
-    padding: 15px;
-    background: var(--orange);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-
-  button:hover {
-    background: #ea580c;
-  }
-</style>
+<title>File an FIR | LawGuard</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="fir_form.css">
 </head>
 
 <body>
 
-<div class="navbar">FIR Registration Form</div>
+<div class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">⚖</span>
+    <span class="brand-text">LAW<span class="accent">GUARD</span></span>
+  </a>
+  <span class="topbar-title">File FIR</span>
+  <div class="topbar-right">
+    <button class="btn-secondary" onclick="window.location.href='user_dash.html'">Back to dashboard</button>
+  </div>
+</div>
 
-<div class="container">
-  <h2>Fill FIR Details Carefully</h2>
+<div class="form-head">
+  <span class="eyebrow">New First Information Report</span>
+  <h1 style="font-size:30px;">Fill the FIR details carefully</h1>
+  <p style="color:var(--muted); max-width:52ch; margin:10px auto 0;">
+    Once submitted, this report is hash-logged. Any later edit is recorded, not silently overwritten.
+  </p>
+</div>
 
+<div class="page-narrow" style="padding-top:12px;">
   <form id="firForm">
 
-    <!-- BASIC INFO -->
-    <div class="section">
-      <h3>Basic Information</h3>
+    <fieldset>
+      <legend>Basic information</legend>
+      <div class="two-col">
+        <div>
+          <label for="policeStation">Police station name</label>
+          <input type="text" id="policeStation" required>
+        </div>
+        <div>
+          <label for="district">District / state</label>
+          <input type="text" id="district" required>
+        </div>
+      </div>
+    </fieldset>
 
-      <label>Police Station Name</label>
-      <input type="text" id="policeStation">
-
-      <label>District / State</label>
-      <input type="text" id="district">
-
-      <label>Date & Time of Filing</label>
-      <input type="datetime-local" id="filingDate">
-    </div>
-
-    <!-- COMPLAINANT DETAILS -->
-    <div class="section">
-      <h3>Complainant Details</h3>
-
-      <label>Full Name</label>
-      <input type="text" id="cName">
-
-      <label>Father / Mother / Guardian Name</label>
-      <input type="text" id="guardian">
-
-      <label>Age</label>
-      <input type="number" id="cAge">
-
-      <label>Gender</label>
-      <select id="cGender">
-        <option>Male</option>
-        <option>Female</option>
-        <option>Other</option>
-      </select>
-
-      <label>Contact Number</label>
-      <input type="text" id="cPhone">
-
-      <label>Email</label>
-      <input type="email" id="cEmail">
-
-      <label>Permanent Address</label>
+    <fieldset>
+      <legend>Complainant details</legend>
+      <div class="two-col">
+        <div>
+          <label for="cName">Full name</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div>
+          <label for="guardian">Father / mother / guardian name</label>
+          <input type="text" id="guardian">
+        </div>
+        <div>
+          <label for="cAge">Age</label>
+          <input type="number" id="cAge">
+        </div>
+        <div>
+          <label for="cGender">Gender</label>
+          <select id="cGender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="cPhone">Contact number</label>
+          <input type="text" id="cPhone" required>
+        </div>
+        <div>
+          <label for="cEmail">Email</label>
+          <input type="email" id="cEmail">
+        </div>
+      </div>
+      <label for="permAddress">Permanent address</label>
       <textarea rows="3" id="permAddress"></textarea>
-
-      <label>Present Address</label>
+      <label for="presentAddress">Present address</label>
       <textarea rows="3" id="presentAddress"></textarea>
-    </div>
+    </fieldset>
 
-    <!-- INCIDENT DETAILS -->
-    <div class="section">
-      <h3>Incident Details</h3>
-
-      <label>Date & Time of Occurrence</label>
-      <input type="datetime-local" id="incidentTime">
-
-      <label>Place of Occurrence</label>
-      <input type="text" id="incidentPlace">
-
-      <label>Type of Crime</label>
+    <fieldset>
+      <legend>Incident details</legend>
+      <div class="two-col">
+        <div>
+          <label for="incidentTime">Date &amp; time of occurrence</label>
+          <input type="datetime-local" id="incidentTime">
+        </div>
+        <div>
+          <label for="incidentPlace">Place of occurrence</label>
+          <input type="text" id="incidentPlace" required>
+        </div>
+      </div>
+      <label for="crimeType">Type of crime</label>
       <select id="crimeType">
         <option>Theft</option>
         <option>Robbery</option>
@@ -204,47 +106,39 @@
         <option>Cyber Crime</option>
         <option>Other</option>
       </select>
+      <label for="incidentDescription">Description of incident</label>
+      <textarea rows="5" id="incidentDescription" required></textarea>
+    </fieldset>
 
-      <label>Description of Incident</label>
-      <textarea rows="5" id="incidentDescription"></textarea>
-    </div>
+    <fieldset>
+      <legend>Persons involved</legend>
+      <label for="victims">Victim(s) details</label>
+      <textarea rows="2" id="victims"></textarea>
+      <label for="suspects">Suspect(s), if known</label>
+      <textarea rows="2" id="suspects"></textarea>
+      <label for="witnesses">Witness(es)</label>
+      <textarea rows="2" id="witnesses"></textarea>
+    </fieldset>
 
-    <!-- PERSONS INVOLVED -->
-    <div class="section">
-      <h3>Persons Involved</h3>
-
-      <label>Victim(s) Details</label>
-      <textarea rows="3" id="victims"></textarea>
-
-      <label>Suspect(s) (if known)</label>
-      <textarea rows="3" id="suspects"></textarea>
-
-      <label>Witness(es)</label>
-      <textarea rows="3" id="witnesses"></textarea>
-    </div>
-
-    <!-- PROPERTY -->
-    <div class="section">
-      <h3>Property / Evidence</h3>
-      <label>Property / Evidence Details</label>
+    <fieldset>
+      <legend>Property / evidence</legend>
+      <label for="propertyDetails">Property / evidence details</label>
       <textarea rows="3" id="propertyDetails"></textarea>
-    </div>
+    </fieldset>
 
-    <!-- DECLARATION -->
-    <div class="section">
-      <h3>Declaration</h3>
+    <fieldset class="declaration">
+      <legend style="background:var(--seal);">Declaration</legend>
       <label>
         <input type="checkbox" id="agree">
-        I hereby declare that the information provided above is true to the best of my knowledge.
+        <span>I hereby declare that the information provided above is true to the best of my knowledge.</span>
       </label>
-    </div>
+    </fieldset>
 
-    <button type="submit" id="submitBtn">Submit FIR</button>
+    <button type="submit" id="submitBtn" class="btn-primary btn-block">Submit FIR</button>
   </form>
 </div>
 
 <script type="module" src="fir.bundle.js"></script>
-<script type="module" src="immut.bundle.js"></script>
 
 </body>
 </html>

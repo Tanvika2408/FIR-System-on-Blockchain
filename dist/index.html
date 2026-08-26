@@ -1,124 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Justice Portal | FIR Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LawGuard | Digital FIR Registry</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="index.css">
 </head>
-<body class="bg-slate-50 font-sans">
+<body>
 
-    <nav class="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
-        <div class="flex items-center gap-3">
-            <div class="bg-blue-900 p-2 rounded">
-                <i class="fas fa-shield-halved text-white text-xl"></i>
-            </div>
-            <h1 class="text-xl font-bold text-slate-800 tracking-tight">POLICE <span class="text-blue-700">CONNECT</span></h1>
-        </div>
-        <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-600">
-            <a href="#" class="hover:text-blue-700 transition">Dashboard</a>
-            <a href="#" class="hover:text-blue-700 transition">Public Records</a>
-            <a href="#" class="hover:text-blue-700 transition">Safety Guidelines</a>
-        </div>
-        <button id="LoginBtn" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg text-sm font-bold transition shadow-lg shadow-red-200">
-            LOGIN / SIGNUP
-        </button>
-    </nav>
+  <div class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">⚖</span>
+      <span class="brand-text">LAW<span class="accent">GUARD</span></span>
+    </a>
+    <span class="topbar-title">Digital FIR Registry</span>
+    <div class="topbar-right">
+      <button id="LoginBtn" class="btn-primary">Login / Signup</button>
+    </div>
+  </div>
 
-    <header class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest">FIR System on  Blockchain</span>
-            <h2 class="text-5xl font-extrabold text-slate-900 mt-4 leading-tight">
-                Swift Justice Through <span class="text-blue-700">Digital Reporting.</span>
-            </h2>
-            <p class="text-slate-600 mt-6 text-lg leading-relaxed">
-                Empowering citizens with a transparent, encrypted, and efficient First Information Report system. File cases, track investigations, and access legal aid in minutes.
-            </p>
-            <div class="flex gap-4 mt-10">
-                <button class="bg-blue-900 hover:bg-blue-800 text-white px-8 py-4 rounded-xl font-bold transition flex items-center gap-2">
-                    <i class="fas fa-file-signature"></i> File Online FIR
-                </button>
-                <button class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-8 py-4 rounded-xl font-bold transition">
-                    Track Status
-                </button>
-            </div>
-        </div>
-        <div class="relative">
-            <div class="bg-blue-900/5 absolute -inset-4 rounded-3xl -rotate-2"></div>
-            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=800" alt="Legal Gavel and Books" class="relative rounded-2xl shadow-2xl border-8 border-white">
-        </div>
-    </header>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Case filing, on the record</span>
+      <h1>Every FIR, filed once and never quietly rewritten.</h1>
+      <p class="lede">
+        File a First Information Report online, track it through investigation,
+        and verify — at any time — that its record hasn't been altered since the
+        day it was filed.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="window.location.href='index1.html'">File Online FIR</button>
+        <button class="btn-secondary" onclick="window.location.href='verify.html'">Track / Verify a Case</button>
+      </div>
+    </div>
 
-    <section class="bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div class="text-center">
-                <p class="text-3xl font-bold text-slate-900">12.4k</p>
-                <p class="text-slate-500 text-sm font-medium uppercase tracking-wide">FIRs Processed</p>
-            </div>
-            <div class="text-center border-l border-slate-100">
-                <p class="text-3xl font-bold text-green-600">89%</p>
-                <p class="text-slate-500 text-sm font-medium uppercase tracking-wide">Resolution Rate</p>
-            </div>
-            <div class="text-center border-l border-slate-100">
-                <p class="text-3xl font-bold text-slate-900">24hr</p>
-                <p class="text-slate-500 text-sm font-medium uppercase tracking-wide">Avg. Response</p>
-            </div>
-            <div class="text-center border-l border-slate-100">
-                <p class="text-3xl font-bold text-slate-900">AES-256</p>
-                <p class="text-slate-500 text-sm font-medium uppercase tracking-wide">Data Encryption</p>
-            </div>
-        </div>
-    </section>
+    <div class="ledger">
+      <div class="ledger-row"><span class="k">FIR ID</span><span class="v">FIR-20260827-041902</span></div>
+      <div class="ledger-row"><span class="k">STATUS</span><span class="v">UNDER INVESTIGATION</span></div>
+      <div class="ledger-row"><span class="k">ASSIGNED</span><span class="v">Officer R. Menon</span></div>
+      <div class="ledger-row"><span class="k">CHAIN</span><span class="v">3 BLOCKS · VERIFIED</span></div>
+      <div class="ledger-row"><span class="k">LAST ENTRY</span><span class="v">2026-08-24 09:12</span></div>
+    </div>
+  </section>
 
-    <section class="max-w-7xl mx-auto px-6 py-20">
-        <h3 class="text-2xl font-bold text-slate-900 text-center mb-12">Core System Features</h3>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition group">
-                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition">
-                    <i class="fas fa-lock text-blue-600 group-hover:text-white"></i>
-                </div>
-                <h4 class="text-xl font-bold text-slate-800 mb-3">Secure Login</h4>
-                <p class="text-slate-600 leading-relaxed">Multi-factor authentication and identity verification via Email and Metamask.</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition group">
-                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition">
-                    <i class="fas fa-bolt text-blue-600 group-hover:text-white"></i>
-                </div>
-                <h4 class="text-xl font-bold text-slate-800 mb-3">Instant Notification</h4>
-                <p class="text-slate-600 leading-relaxed">Receive automated updates via SMS and Email as soon as your case is assigned to an officer.</p>
-            </div>
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition group">
-                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-600 transition">
-                    <i class="fas fa-cloud-arrow-up text-blue-600 group-hover:text-white"></i>
-                </div>
-                <h4 class="text-xl font-bold text-slate-800 mb-3">Digital Evidence</h4>
-                <p class="text-slate-600 leading-relaxed">Securely upload media, documents, and witness statements directly to the investigation folder.</p>
-            </div>
-        </div>
-    </section>
+  <div class="strip">
+    <div class="strip-inner">
+      <div class="stat-box" style="border:none;padding:0;">
+        <span class="stat-label">FIRs Filed</span>
+        <span class="stat-value">12,400+</span>
+      </div>
+      <div class="stat-box" style="border:none;padding:0;">
+        <span class="stat-label">Resolution Rate</span>
+        <span class="stat-value" style="color:var(--status-verified)">89%</span>
+      </div>
+      <div class="stat-box" style="border:none;padding:0;">
+        <span class="stat-label">Avg. First Response</span>
+        <span class="stat-value">24 hr</span>
+      </div>
+      <div class="stat-box" style="border:none;padding:0;">
+        <span class="stat-label">Record Integrity</span>
+        <span class="stat-value">SHA-256</span>
+      </div>
+    </div>
+  </div>
 
-    <footer class="bg-slate-900 text-slate-400 py-12">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div>
-                <div class="flex items-center gap-2 mb-4">
-                    <i class="fas fa-shield-halved text-white text-lg"></i>
-                    <span class="text-white font-bold tracking-tight">POLICE CONNECT</span>
-                </div>
-                <p class="text-sm">Official Digital FIR Management System &copy; 2026</p>
-            </div>
-            <div class="flex gap-6 text-sm">
-                <a href="#" class="hover:text-white transition">Privacy Policy</a>
-                <a href="#" class="hover:text-white transition">Cyber Safety</a>
-                <a href="#" class="hover:text-white transition">Legal Disclaimer</a>
-            </div>
+  <section class="features">
+    <span class="eyebrow">How the registry works</span>
+    <h2>Three things every case file needs</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-tab">Access</div>
+        <h3>Verified sign-in</h3>
+        <p style="color:var(--muted); font-size:14.5px;">
+          Sign in with email or a MetaMask wallet. Every account carries one role —
+          citizen, officer, or admin — and only sees what that role is cleared for.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tab">Custody</div>
+        <h3>Assigned, not lost</h3>
+        <p style="color:var(--muted); font-size:14.5px;">
+          Admins route each FIR to an officer. Status moves from Filed → Under
+          Investigation → Closed, visible to the complainant the whole way.
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-tab">Proof</div>
+        <h3>Tamper-evident by design</h3>
+        <p style="color:var(--muted); font-size:14.5px;">
+          Every filing and edit is hash-chained. Anyone with a case number can
+          verify the record on file still matches what was originally sworn.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:8px;">
+          <span class="brand-mark" style="width:26px;height:26px;font-size:11px;">⚖</span>
+          <span class="brand-text" style="font-size:15px;">LAWGUARD</span>
         </div>
-    </footer>
-    <script>
-        document.getElementById("LoginBtn").addEventListener("click", ()=>{
-            window.location.href = "index1.html";}
-        )
-    </script>
+        <p style="font-size:12.5px;">Digital FIR Registry &copy; 2026</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cyber Safety</a>
+        <a href="#">Legal Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("LoginBtn").addEventListener("click", () => {
+      window.location.href = "index1.html";
+    });
+  </script>
 
 </body>
 </html>

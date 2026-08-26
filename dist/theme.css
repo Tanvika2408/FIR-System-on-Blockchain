@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Color */
+  --ink: #12203a;
+  --ink-soft: #2a3a58;
+  --paper: #edeae1;
+  --surface: #ffffff;
+  --line: #d9d4c7;
+  --text: #1b1b18;
+  --muted: #6b6455;
+
+  --seal: #8b2e1f;        /* brand / primary action — stamp-ink red */
+  --seal-dark: #6e2419;
+  --seal-tint: #f4e6e2;
+
+  --status-verified: #2f6e4e;
+  --status-verified-tint: #e3efe8;
+  --status-pending: #8a6d2f;
+  --status-pending-tint: #f1ead9;
+  --status-danger: #a8272f;
+  --status-danger-tint: #f6e2e2;
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Shape */
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+a { color: inherit; }
+
+::selection { background: var(--seal); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* -------------------------------------------------------------------- */
+/* NAVBAR                                                                */
+/* -------------------------------------------------------------------- */
+
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--seal);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--paper);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.brand-text .accent { color: #e8b4a5; }
+
+.topbar-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9cfdb;
+  border-left: 1px solid #3a4966;
+  padding-left: 16px;
+  margin-left: 4px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* -------------------------------------------------------------------- */
+/* LAYOUT                                                                */
+/* -------------------------------------------------------------------- */
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.page-narrow {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* -------------------------------------------------------------------- */
+/* CARDS — a docket tab in the top-left corner marks the card's purpose  */
+/* -------------------------------------------------------------------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.card:first-of-type { margin-top: 0; }
+
+.card-tab {
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.card .card-sub {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+}
+
+.stat-box .stat-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-box .stat-value {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* -------------------------------------------------------------------- */
+/* STAMPS — the signature element. Used for FIR status and every        */
+/* integrity-verification result across the app.                        */
+/* -------------------------------------------------------------------- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm);
+  transform: rotate(-1.2deg);
+  white-space: nowrap;
+}
+
+.stamp-verified { color: var(--status-verified); background: var(--status-verified-tint); }
+.stamp-pending  { color: var(--status-pending);  background: var(--status-pending-tint); }
+.stamp-danger   { color: var(--status-danger);   background: var(--status-danger-tint); }
+.stamp-neutral  { color: var(--ink-soft); background: #eef0f4; }
+
+/* -------------------------------------------------------------------- */
+/* BUTTONS                                                               */
+/* -------------------------------------------------------------------- */
+
+button, .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14.5px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  padding: 11px 18px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+button:active { transform: translateY(1px); }
+
+.btn-primary, button.btn-primary {
+  background: var(--seal);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--seal-dark); }
+
+.btn-secondary, button.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-secondary:hover { border-color: var(--ink); }
+
+.btn-ghost, button.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { background: var(--paper); }
+
+.btn-danger, button.btn-danger {
+  background: transparent;
+  color: var(--status-danger);
+  border-color: var(--status-danger);
+}
+.btn-danger:hover { background: var(--status-danger-tint); }
+
+.btn-block { width: 100%; }
+.btn-sm { padding: 8px 12px; font-size: 13px; }
+
+/* default bare <button> fallback (pages that haven't opted into a variant) */
+button:not([class*="btn-"]) {
+  background: var(--seal);
+  color: #fff;
+}
+button:not([class*="btn-"]):hover { background: var(--seal-dark); }
+
+/* -------------------------------------------------------------------- */
+/* FORMS                                                                 */
+/* -------------------------------------------------------------------- */
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--seal);
+  box-shadow: 0 0 0 3px var(--seal-tint);
+}
+
+textarea { resize: vertical; }
+
+.field-row { display: flex; align-items: center; gap: 8px; }
+.field-row input[type="checkbox"] { width: auto; margin: 0; }
+
+/* -------------------------------------------------------------------- */
+/* TABLE                                                                 */
+/* -------------------------------------------------------------------- */
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+td.mono, .mono { font-family: var(--font-mono); }
+
+/* -------------------------------------------------------------------- */
+/* SETTINGS PANEL / POPOVER                                              */
+/* -------------------------------------------------------------------- */
+
+.settings-trigger {
+  background: transparent;
+  border: 1.5px solid #3a4966;
+  color: var(--paper);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+.settings-trigger:hover { border-color: var(--paper); background: rgba(255,255,255,0.06); }
+
+.settings-panel {
+  position: fixed;
+  top: 66px;
+  right: 24px;
+  width: 320px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  z-index: 999;
+  box-shadow: 0 18px 40px rgba(18, 32, 58, 0.18);
+}
+
+.settings-panel h3 { font-size: 17px; }
+.settings-panel hr { border: none; border-top: 1px solid var(--line); margin: 14px 0; }
+.settings-panel p { font-size: 13.5px; color: var(--muted); margin: 6px 0; }
+.settings-panel p strong { color: var(--text); }
+
+.hidden { display: none !important; }
+
+/* -------------------------------------------------------------------- */
+/* MISC                                                                  */
+/* -------------------------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--seal);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.link-action {
+  color: var(--seal);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.result-text { font-family: var(--font-mono); font-size: 13.5px; margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .topbar-title { display: none; }
+  .page, .page-narrow { padding: 22px 16px 60px; }
+  .settings-panel { right: 12px; left: 12px; width: auto; }
+}

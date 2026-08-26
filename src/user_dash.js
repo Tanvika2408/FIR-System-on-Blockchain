@@ -1,132 +1,77 @@
 // IMPORTS
 import { auth, db } from "./firebase.js";
 import { requireAuth } from "./guard.js";
-import {
-  doc,
-  getDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-  updateDoc,
-  serverTimestamp,
-  orderBy
-} from "firebase/firestore";
-import {
-  onAuthStateChanged,
-  signOut
-} from "firebase/auth";
-import { sha256, stableStringify } from "./immut.js";
+import { doc,getDoc,collection,query,where,getDocs,updateDoc,serverTimestamp} from "firebase/firestore";
+import {signOut} from "firebase/auth";
+import { verifyChain } from './immut.js';
+import {escapeHtml} from './utils.js';
+import {linkEmailToAccount} from './accountLink.js';
 
 
-// AUTH GUARD
-requireAuth(async () => {
-  await loadProfile();
+//Auth guards
+requireAuth((user, userData) => {
+  loadProfile(user, userData);
   bindEvents();
+  updateSettingsUI(user);
+  updateWalletUI(userData);
 });
-
-
-// ================= FIR INTEGRITY =================
-
-async function verifyFIRIntegrity(firId) {
-  try {
-    const logSnap = await getDocs(
-      query(
-        collection(db, "immutableLogs"),
-        where("firId", "==", firId),
-        orderBy("timestamp", "asc")
-      )
-    );
-
-    let prevHash = "GENESIS_HASH";
-    let lastBlock = null;
-
-    for (const docSnap of logSnap.docs) {
-      const block = docSnap.data();
-
-      const recalculated = sha256(
-        prevHash + Number(block.timestamp) + block.dataHash
-      );
-
-      if (recalculated !== block.hash) return false;
-
-      prevHash = block.hash;
-      lastBlock = block;
-    }
-
-    if (!lastBlock) return true;
-
-    const firSnap = await getDoc(doc(db, "FIRs", firId));
-    if (!firSnap.exists()) return false;
-
-    const fir = firSnap.data();
-    delete fir.lastUpdated;
-    delete fir.lastEditedAt;
-
-    const currentHash = sha256(
-      stableStringify({
-        action: lastBlock.action,
-        data: fir
-      })
-    );
-
-    return currentHash === lastBlock.dataHash;
-  } catch (err) {
-    console.error("Verification error:", err);
-    return false;
-  }
-}
 
 
 // ================= UI =================
 
 function bindEvents() {
-  document
-    .getElementById("checkFirBtn")
-    .addEventListener("click", fetchFIRs);
+  document.getElementById("checkFirBtn")?.addEventListener("click", fetchFIRs);
 
   const verifyBtn = document.getElementById("verifyFirBtn");
+  const firIdInput = document.getElementById("verifyFirId")
   const resultEl = document.getElementById("verifyResult");
 
-  verifyBtn.addEventListener("click", async () => {
-    const firId = verifyBtn.dataset.firid;
-    if (!firId) return alert("Select an FIR first");
+    verifyBtn?.addEventListener("click", async () => {
+    const firId = firIdInput.value.trim();
+    if (!firId) return alert("Enter an FIR ID first");
 
     verifyBtn.disabled = true;
     resultEl.textContent = "Verifying...";
     resultEl.style.color = "black";
 
-    const ok = await verifyFIRIntegrity(firId);
 
-    resultEl.textContent = ok
-      ? "✅ VERIFIED: FIR is untampered"
-      : "❌ FAILED: FIR tampered";
+    try{
+    const verdict = await verifyChain(firId);
+    
+    if(verdict.ok) {
+    resultEl.textContent = verdict.status == "NO_LOGS"
+      ? "✅ VERIFIED: Original FIR (no modifications)"
+      : "✅ VERIFIED: FIR is untampered";
 
-    resultEl.style.color = ok ? "green" : "red";
-    verifyBtn.disabled = false;
-  });
+    resultEl.style.color = "green";
+  } else{
+    resultE1.textContent = `❌ FAILED: ${verdict.status}`;
+    resultEl.style.color = "red";
+  }
+} catch (err) {
+  console.error(err);
+  resultEl.textContent = "❌ Verification error";
+  resultEl.style.color = "red";
+} finally {
+  verifyBtn.disabled = false;
 }
+    });
+  }
 
 
 // ================= PROFILE =================
 
-async function loadProfile() {
+async function loadProfile(user, userData) {
   
   document.getElementById("userEmail").textContent =
-    auth.currentUser.email || "EWallet User";
-
-  const snap = await getDoc(doc(db, "User", auth.currentUser.uid));
-  if (!snap.exists()) return;
-
-  const data = snap.data();
+    user.email || "EWallet User";
   document.getElementById("userName").textContent =
-    data.displayName || "User";
-  document.getElementById("userRole").textContent =
-    data.role || "User";
+    userData.displayName || "User";
+  document.getElementById("userRole").textContent = 
+   userData.role || "User";  
 
-  if (data.createdAt?.toDate) {
-    document.getElementById("createdAt").textContent =
-      data.createdAt.toDate().toDateString();
+  if(userData.createdAt?.toDate) {
+    document.getElementById("createdAt").textContent = userData.createdAt.toDate().toDateString();
   }
 }
 
@@ -135,8 +80,6 @@ async function loadProfile() {
 
 async function fetchFIRs() {
   const firList = document.getElementById("firList");
-  const verifyBtn = document.getElementById("verifyFirBtn");
-
   firList.innerHTML = "<p>Loading...</p>";
 
   try {
@@ -156,13 +99,12 @@ async function fetchFIRs() {
 
     snap.forEach(docSnap => {
       const fir = docSnap.data();
-      verifyBtn.dataset.firid = fir.firId;
 
       const div = document.createElement("div");
       div.innerHTML = `
         <p>
-          <strong>FIR ID:</strong> ${fir.firId}<br>
-          <strong>Status:</strong> ${fir.status}
+          <strong>FIR ID:</strong> ${escapeHtml(fir.firId)}<br>
+          <strong>Status:</strong> ${escapeHtml(fir.status)}
         </p>
         <p><strong>Officer Remarks:</strong></p>
         <p style="
@@ -170,7 +112,7 @@ async function fetchFIRs() {
           padding:10px;
           border-radius:6px;
           border-left:4px solid #16a34a;">
-          ${fir.officerRemarks || "No remarks yet"}
+          ${escapeHtml(fir.officerRemarks || "No remarks yet")}
         </p>
         <hr>
       `;
@@ -186,38 +128,36 @@ async function fetchFIRs() {
 // ================= SETTINGS / WALLET / AUTH =================
 
 function updateSettingsUI(user) {
-  document.getElementById("linkEmailSection").style.display =
-    user.email ? "none" : "block";
+
+  const section = document.getElementById("linkEmailSection");
+  if(section) section.style.display = user.email ? "none" : "block";
 }
 
-onAuthStateChanged(auth, user => {
-  if (!user) return (window.location.href = "index1.html");
-  updateSettingsUI(user);
-  loadSettings();
-  updateWalletUI();
-});
-
-async function loadSettings() {
-  const snap = await getDoc(doc(db, "User", auth.currentUser.uid));
-  if (!snap.exists()) return;
-
-  const data = snap.data();
-  document.getElementById("walletAddress").textContent =
-    data.wallet || "Not connected";
-  document.getElementById("displayNameInput").value =
-    data.displayName || "";
+ 
+function updateWalletUI(userData) {
+  const walletAddressEl = document.getElementById("walletAddress");
+  const walletBtn = document.getElementById("connectWalletBtn");
+  if (walletAddressEl) walletAddressEl.textContent = userData.wallet || "Not connected";
+  if (walletBtn) walletBtn.style.display = userData.wallet ? "none" : "block";
+  const displayNameInput = document.getElementById("displayNameInput");
+  if (displayNameInput) displayNameInput.value = userData.displayName || "";
 }
 
 window.updateDisplayName = async () => {
   const name = document.getElementById("displayNameInput").value.trim();
   if (!name) return alert("Enter a name");
 
+  try {
   await updateDoc(doc(db, "User", auth.currentUser.uid), {
     displayName: name,
     lastLogin: serverTimestamp()
   });
 
   alert("✅ Name updated");
+} catch (err) {
+  console.error(err);
+  alert("❌ Failed to update name")
+}
 };
 
 window.logoutUser = async () => {
@@ -226,30 +166,46 @@ window.logoutUser = async () => {
 };
 
 
-
 //Connect Wallet
  window.connectWallet = async function () { 
   if (!window.ethereum) {
-  alert("MetaMask not detected"); return; } 
-  try { const accounts = await window.ethereum.request({ method: "eth_requestAccounts", }); 
-     const address = accounts[0]; // Store wallet as profile data
-      await updateDoc(doc(db, "User", auth.currentUser.uid), { wallet: address, walletLinkedAt: serverTimestamp(), }); 
-   document.getElementById("walletAddress").textContent = address; 
+  alert("MetaMask not detected");
+  return; 
+} 
+  try {
+     const accounts = await window.ethereum.request({ method: "eth_requestAccounts"}); 
+     const address = accounts[0];
+      await updateDoc(doc(db, "User", auth.currentUser.uid), { 
+        wallet: address, 
+        walletLinkedAt: serverTimestamp()
+       });
+
+      document.getElementById("walletAddress").textContent = address; 
+      document.getElementById("connectWalletBtn").style.display = "none";
       alert("✅ Wallet connected successfully"); } 
-      catch (err)
-       { console.error(err);
-         alert("❌ Wallet connection failed"); } }; //Update Wallet 
-         async function updateWalletUI() { 
-          const snap = await getDoc(doc(db, "User", auth.currentUser.uid));
-           const walletBtn = document.getElementById("connectWalletBtn");
-            if (snap.exists() && snap.data().wallet) { walletBtn.style.display = "none";}//if wallet already exists dont show connectwallet button }
-             else { walletBtn.style.display = "block"; } } //will run on every reload even if user is logged in 
-             onAuthStateChanged(auth, user => { if (user) updateWalletUI(); });
+      catch (err){
+         console.error(err);
+         alert("❌ Wallet connection failed"); 
+        } 
+      }; 
 
+ window.linkEmail = async function () {
+  const email = document.getElementById("linkEmail")?.value;
+  const password = document.getElementById("linkPassword")?.value;
+ 
+  try {
+    await linkEmailToAccount(email, password);
+    alert("✅ Email linked successfully");
+    const section = document.getElementById("linkEmailSection");
+    if (section) section.style.display = "none";
+  } catch (err) {
+    console.error(err);
+    alert("❌ Failed to link email: " + (err.message || "please try again."));
+  }
+};
+ 
 
-// ==========================
 // SETTINGS TOGGLE
-// ==========================
 document.getElementById("settingsBtn")?.addEventListener("click", () => {
   const panel = document.getElementById("settingsPanel");
   if (!panel) return;

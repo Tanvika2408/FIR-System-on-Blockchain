@@ -1,0 +1,8 @@
+/* admin_dash.css — page-specific styles, layered on top of theme.css */
+
+.assign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 4px; }
+  @media (max-width: 640px) { .assign-grid { grid-template-columns: 1fr; } }
+  #promoteUserSelect, #promoteRoleSelect { display: inline-block; width: auto; min-width: 200px; }
+  .promote-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .promote-row select { margin-bottom: 0; }
+  #firTable td:first-child { font-family: var(--font-mono); font-size: 13px; }

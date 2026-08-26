@@ -6,7 +6,7 @@ import {getStorage, ref as storageRef, uploadBytes} from  "firebase/storage";
 
 //App initialisation to connect firebase backend 
 const firebaseApp = initializeApp({
-     apiKey: "AIzaSyCnevPcGp8dT2mWk7GTBijTVRPtDrPNC7M",
+  apiKey: "AIzaSyCnevPcGp8dT2mWk7GTBijTVRPtDrPNC7M",
   authDomain: "auth-91607.firebaseapp.com",
   databaseURL: "https://auth-91607-default-rtdb.firebaseio.com",
   projectId: "auth-91607",

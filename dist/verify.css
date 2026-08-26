@@ -1,0 +1,32 @@
+/* verify.css — page-specific styles, layered on top of theme.css */
+
+.verify-hero { text-align: center; padding: 56px 24px 16px; }
+  .check-form {
+    display: flex;
+    gap: 10px;
+    max-width: 520px;
+    margin: 24px auto 0;
+    flex-wrap: wrap;
+  }
+  .check-form input { margin: 0; flex: 1; min-width: 220px; }
+  .check-form button { white-space: nowrap; }
+  #resultBox { max-width: 520px; margin: 28px auto 0; }
+  .verify-result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .result-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .result-note { color: var(--muted); font-size: 13.5px; margin-top: 12px; text-align: center; }

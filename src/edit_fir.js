@@ -1,20 +1,47 @@
 // IMPORTS
 
-import { auth, db } from "./firebase.js";
-import {getDoc,doc,updateDoc,serverTimestamp,addDoc,collection,query,where,orderBy,limit,getDocs} from "firebase/firestore";
+import { db } from "./firebase.js";
+import {getDoc, doc, updateDoc, serverTimestamp, addDoc, collection, query, where, orderBy, limit, getDocs} from "firebase/firestore";
 import{onAuthStateChanged} from "firebase/auth";
 import { sha256 } from "./immut.js";
 
-// ==========================
 // GET FIR ID FROM URL
-// ==========================
 const urlParams = new URLSearchParams(window.location.search);
 const firId = urlParams.get("firId");
 
 if (!firId) {
-  alert("Invalid FIR");
+  alert("Invalid FIR ID");
   window.location.href = "officer_dash.html";
 }
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    alert("Please log in to access this page.");
+    window.location.href = "index1.html";
+    return;
+  }
+  try {
+    const userSnap = await getDoc(doc(db, "User", user.uid));
+    if (!userSnap.exists() || userSnap.data()?.role !=="officer") {
+      alert("Unauthorized access: Officer role required");
+      window.location.href = "index1.html";
+      return;
+    }
+
+    const firSnap = await getDoc(doc(db, "FIRs", firId));
+    if(!firSnap.exists()) {
+      alert("FIR not found");
+      window.location.href = "officer_dash.html";
+      return;
+    }
+
+    renderFirForm(fir);
+    setupFormSubmit(user.uid);
+
+  } catch (error) {
+    console.error("Authorization")
+  }
+})
 
 // ==========================
 // LOAD FIR INTO FORM

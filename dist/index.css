@@ -1,0 +1,99 @@
+/* index.css — page-specific styles, layered on top of theme.css */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    padding: 64px 24px 40px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.08;
+  }
+  .hero p.lede {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 18px 0 28px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .ledger {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    padding: 28px;
+    font-family: var(--font-mono);
+    position: relative;
+  }
+  .ledger::before {
+    content: "CASE REGISTER — LIVE";
+    position: absolute;
+    top: -11px;
+    left: 20px;
+    background: var(--seal);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(237,234,225,0.14);
+    font-size: 13px;
+  }
+  .ledger-row:last-child { border-bottom: none; }
+  .ledger-row .k { color: #9fabc4; }
+  .ledger-row .v { color: var(--paper); font-weight: 500; }
+
+  .strip {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .strip-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .strip .stat-value { font-size: 30px; }
+
+  .features {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+  .features > .eyebrow { text-align: center; display: block; }
+  .features h2 { text-align: center; font-size: 30px; margin-bottom: 40px; }
+
+  footer {
+    background: var(--ink);
+    color: #9fabc4;
+    padding: 40px 24px;
+  }
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-links { display: flex; gap: 22px; font-size: 13.5px; }
+  .footer-links a { text-decoration: none; }
+  .footer-links a:hover { color: var(--paper); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .strip-inner { grid-template-columns: repeat(2, 1fr); }
+  }

@@ -1,0 +1,48 @@
+/* index1.css — page-specific styles, layered on top of theme.css */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    position: relative;
+  }
+  .auth-card::before {
+    content: "ACCESS REQUEST";
+    position: absolute;
+    top: -11px;
+    left: 28px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .auth-brand .brand-mark {
+    border-color: var(--ink); color: var(--ink); width: 30px; height: 30px; font-size: 13px;
+  }
+  .auth-brand .brand-text { color: var(--ink); font-size: 16px; }
+  .auth-brand .accent { color: var(--seal); }
+  .subtitle { color: var(--muted); font-size: 13.5px; margin: -6px 0 22px; }
+  .divider-row { display:flex; align-items:center; gap:12px; margin: 18px 0; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .divider-row::before, .divider-row::after { content: ""; flex:1; border-top: 1px solid var(--line); }
+  .link { margin-top: 18px; text-align: center; color: var(--seal); font-size: 13.5px; cursor: pointer; font-weight: 600; }
+  #walletStatus { font-size: 12.5px; color: var(--muted); margin-top: 10px; text-align: center; }
+  #connectWalletBtn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+  }
+  #connectWalletBtn:hover { background: var(--paper); }
+  #connectWalletBtn img { width: 18px; height: 18px; }

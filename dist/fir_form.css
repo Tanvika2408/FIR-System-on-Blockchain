@@ -1,0 +1,30 @@
+/* fir_form.css — page-specific styles, layered on top of theme.css */
+
+.form-head { text-align: center; padding: 40px 24px 8px; }
+  .form-head .eyebrow { display: inline-block; }
+  fieldset {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 24px;
+    margin: 0 0 20px;
+    position: relative;
+  }
+  legend {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .declaration {
+    background: var(--seal-tint);
+    border: 1px solid #e2c3bb;
+  }
+  .declaration label { font-weight: 500; color: var(--text); display: flex; gap: 10px; align-items: flex-start; }
+  .declaration input[type="checkbox"] { width: auto; margin: 3px 0 0; }

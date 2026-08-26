@@ -1,0 +1,30 @@
+/* officer_dash.css — page-specific styles, layered on top of theme.css */
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 14px; }
+  .info-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .info-box strong { display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color: var(--muted); margin-bottom:4px; }
+
+  .fir-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--surface);
+    position: relative;
+  }
+  .fir-card h4 { font-family: var(--font-mono); font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+  .fir-card p { margin: 6px 0; font-size: 14px; }
+  .fir-card hr { border: none; border-top: 1px solid var(--line); margin: 12px 0; }
+  .fir-card .update-btn { margin-top: 12px; width: 100%; }
+  .fir-card .verify-btn { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); margin-top: 8px; }
+  .fir-card .verify-btn:hover { background: var(--paper); }
+  .fir-card .edit-btn { background: var(--status-pending); color: #fff; margin-top: 8px; margin-right: 8px; }
+  .fir-card .edit-btn:hover { opacity: 0.9; }
+  .verify-result { font-size: 13.5px; font-weight: 600; margin-top: 8px; font-family: var(--font-mono); }
+  .verify-result.success { color: var(--status-verified); }
+  .verify-result.error { color: var(--status-danger); }

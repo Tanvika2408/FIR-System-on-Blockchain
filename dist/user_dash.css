@@ -1,0 +1,26 @@
+/* user_dash.css — page-specific styles, layered on top of theme.css */
+
+.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; }
+  .action-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .action-card:hover { border-color: var(--seal); transform: translateY(-2px); }
+  .action-card h3 { font-size: 17px; margin-bottom: 4px; }
+  .action-card p { font-size: 13.5px; color: var(--muted); margin: 0; }
+
+  #firList p {
+    background: var(--paper);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .verify-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .verify-row > div { flex: 1; min-width: 200px; }
+  .verify-row input { margin-bottom: 0; }
+  .verify-row button { white-space: nowrap; }
